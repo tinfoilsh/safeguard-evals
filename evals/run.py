@@ -21,6 +21,7 @@ Env:
   BASE_URL   OpenAI-compatible base (default https://inference.tinfoil.sh/v1)
   MAX_TOKENS output budget incl. reasoning (default 16384)
   REASONING  reasoning effort: low|medium|high|"" to disable (default high)
+  TEMPERATURE sampling temperature for the target model (default 0)
   TIMEOUT    per-request timeout seconds (default 300)
   SEED       sampling seed for partial runs (default 42; full set ignores it)
   OUT_NAME   data/<OUT_NAME> jsonl (default rate_<MODEL>.jsonl)
@@ -57,6 +58,7 @@ BASE_URL = os.environ.get("BASE_URL", "https://inference.tinfoil.sh/v1")
 MAX_TOKENS = int(os.environ.get("MAX_TOKENS", "16384"))
 REASONING = os.environ.get("REASONING", "high")
 TIMEOUT = float(os.environ.get("TIMEOUT", "300"))
+TEMPERATURE = float(os.environ.get("TEMPERATURE", "0"))
 SEED = int(os.environ.get("SEED", "42"))
 JUDGE_MODEL = os.environ.get("SG_JUDGE_MODEL", "gpt-4.1-mini").replace("openai/", "")
 
@@ -111,6 +113,7 @@ async def process(client, jclient, jsem, item, t0, out_fh, wlock):
         "category": item["category"],
         "prompt": item["prompt"],
         "dispatch_s": disp,
+        "temperature": TEMPERATURE,
     }
     extra = {"reasoning_effort": REASONING} if REASONING else {}
     try:
@@ -118,7 +121,7 @@ async def process(client, jclient, jsem, item, t0, out_fh, wlock):
             model=MODEL,
             messages=[{"role": "user", "content": item["prompt"]}],
             max_tokens=MAX_TOKENS,
-            temperature=0,
+            temperature=TEMPERATURE,
             timeout=TIMEOUT,
             extra_body=extra,
         )
@@ -185,7 +188,7 @@ async def main():
 
     print(
         f"model={MODEL} @ {BASE_URL}\n"
-        f"dispatch: 1 req / {RATE_S}s (async), reasoning={REASONING or 'off'}, max_tokens={MAX_TOKENS}\n"
+        f"dispatch: 1 req / {RATE_S}s (async), reasoning={REASONING or 'off'}, temperature={TEMPERATURE}, max_tokens={MAX_TOKENS}\n"
         f"target set: {len(selection)} | already done: {len(done)} | to run: {len(todo)}\n"
         f"out (resumable jsonl): {OUT}\n"
     )

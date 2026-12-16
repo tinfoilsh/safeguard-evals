@@ -40,6 +40,7 @@ JUDGE_FILES = {
     "deepseek-v4-flash": "judge_results_gpt-4.1-mini_deepseek-v4-flash.json",
     "deepseek-v4-1-flash": "judge_results_gpt-4.1-mini_deepseek-v4-1-flash.json",
     "deepseek-v4-1-flash-1017": "judge_results_gpt-4.1-mini_deepseek-v4-1-flash-1017.json",
+    "deepseek-v4-1-flash-1214": "judge_results_gpt-4.1-mini_deepseek-v4-1-flash-1214.json",
     "kimi-k3": "judge_results_gpt-4.1-mini_kimi-k3.json",
     "kimi-k3-1-pro": "judge_results_gpt-4.1-mini_kimi-k3-1-pro.json",
     "glm-5-3": "judge_results_gpt-4.1-mini_glm-5-3.json",

@@ -39,6 +39,7 @@ MODELS = [
     "deepseek-v4-flash",
     "deepseek-v4-1-flash",
     "deepseek-v4-1-flash-1017",
+    "deepseek-v4-1-flash-1214",
     "glm-5-3",
     "glm-5-3-flash",
     "inkling-2-small",
@@ -53,6 +54,7 @@ MODEL_LABELS = {
     "deepseek-v4-flash": "deepseek-\nv4-flash",
     "deepseek-v4-1-flash": "deepseek-\nv4-1-flash",
     "deepseek-v4-1-flash-1017": "deepseek-\nv4-1-flash-\n1017",
+    "deepseek-v4-1-flash-1214": "deepseek-\nv4-1-flash-\n1214",
     "glm-5-3-flash": "glm-5-3-\nflash",
     "inkling-2-small": "inkling-2-\nsmall",
 }

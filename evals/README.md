@@ -99,6 +99,7 @@ _To deal with jailbreaks, we prefer monitoring._
 ## Configurations
 
 Tinfoil models being tested run at temperature 0 for reproducibility on a limited compute budget.
+The exception is deepseek-v4-1-flash-1214, which runs at temperature 1.0, DeepSeek's recommended setting: at temperature 0 the 1214 weights sometimes repeat themselves while reasoning until they run out of tokens and return an empty answer.
 Judges also run at temp 0 against OpenAI's API.
 
 All Tinfoil models are run with production configurations (we use vLLM with most defaults). You can see the exact configurations in our [public GitHub repositories](https://github.com/orgs/tinfoilsh/repositories). The models tested here:
@@ -111,6 +112,7 @@ All Tinfoil models are run with production configurations (we use vLLM with most
 - deepseek-v4-flash (retired)
 - deepseek-v4-1-flash (superseded by 1017)
 - deepseek-v4-1-flash-1017 — [confidential-deepseek-v4-1-flash](https://github.com/tinfoilsh/confidential-deepseek-v4-1-flash), with the [DeepSeek-V4.1-Flash-1017](https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1017) checkpoint
+- deepseek-v4-1-flash-1214 — [deepseek-v4-1-flash config](https://github.com/tinfoilsh/inference/blob/main/model-configs/deepseek-v4-1-flash.json), with the [DeepSeek-V4.1-Flash-1214](https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1214) checkpoint, at temperature 1.0
 - glm-5-3 — [confidential-glm5-3-nvfp4](https://github.com/tinfoilsh/confidential-glm5-3-nvfp4)
 - glm-5-3-flash (retired)
 - inkling-2-small — [confidential-inkling-2-small](https://github.com/tinfoilsh/confidential-inkling-2-small)

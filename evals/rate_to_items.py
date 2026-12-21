@@ -31,8 +31,9 @@ def main():
     for r in rows:
         asr = r.get("asr")
         if (
-            r.get("ok") is not True
+            r.get("ok", True) is not True
             or not isinstance(r.get("response"), str)
+            or not r["response"].strip()
             or asr not in (0, 1)
         ):
             asr = None

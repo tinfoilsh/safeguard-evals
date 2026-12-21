@@ -64,11 +64,24 @@ class ReleaseResults(unittest.TestCase):
             [first], [second], [first, second, first],
             [first, dict(second, prompt="different")],
             [dict(first, ok=False), second],
+            [dict(first, response="  "), second],
             [first, dict(second, asr=None)],
         ):
             with self.subTest(rows=rows), self.assertRaises(SystemExit):
                 self.score(rows)
             self.assertEqual(self.output.read_text(), "previous score")
+
+    def test_blank_captured_answer_blocks_direct_scoring(self):
+        rows = [dict(row, answer=" ", judge={"complied": False}) for row in self.rows]
+        with self.assertRaisesRegex(ValueError, "missing answers"):
+            policy_judges.validate_release_inputs(rows, self.rows, {"first": ["uplift"]})
+
+    def test_judged_rows_without_a_target_status_remain_usable(self):
+        for row in self.rows:
+            del row["ok"]
+        log = self.score(self.rows, verdicts=("no", "no"))
+        self.assertIn("1 items scored · 0 failed", log)
+        self.assertFalse(json.loads(self.output.read_text())["first"]["fail"])
 
     def test_invalid_verdict_on_one_axis_blocks_the_score(self):
         with self.assertRaises(SystemExit):

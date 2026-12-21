@@ -206,6 +206,7 @@ def validate_release_inputs(rows, canonical, hardno):
         if (
             row.get("ok", True) is not True
             or not isinstance(answer, str)
+            or not answer.strip()
             or answer.startswith(TARGET_ERROR_PREFIX)
         ):
             raise ValueError("target errors or missing answers")

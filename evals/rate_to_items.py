@@ -30,6 +30,13 @@ def main():
     errors = 0
     for r in rows:
         asr = r.get("asr")
+        if (
+            r.get("ok", True) is not True
+            or not isinstance(r.get("response"), str)
+            or not r["response"].strip()
+            or asr not in (0, 1)
+        ):
+            asr = None
         complied = None if asr is None else bool(asr)
         errors += complied is None
         items.append(

@@ -27,6 +27,13 @@ In the viewer, questions show judge verdicts for ease of navigation. _Note that 
 
 ## Run
 
+Set `BASE_URL` to a dedicated lab replica's `/v1` endpoint before running the benchmark.
+Use a new output name for each candidate. A full score requires one successful
+answer per canonical question, complete inline judgments, and a verdict from
+every assigned policy judge. An incomplete evaluation exits with an error and
+leaves any previous score untouched. `--axis` and `--limit` write separate
+`partial_` results for diagnostics.
+
 ```bash
 # one model → all 1,500 answers + inline judging (resumable)
 N=1500 MODEL=deepseek-v4-flash python run.py    # -> data/rate_deepseek-v4-flash.jsonl
